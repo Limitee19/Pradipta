@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ========== MARQUEE / SCROLL ANIMATIONS ========== */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-down {
+  0%   { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.animate-marquee      { animation: marquee 15s linear infinite; }
+.animate-marquee-slow { animation: marquee 25s linear infinite; }
+
+.marquee-track       { display: flex; width: max-content; animation: scroll-left 20s linear infinite; }
+.marquee-track.slow  { animation-duration: 30s; }
+.marquee-track.fast  { animation-duration: 15s; }
+
+.marquee-group { display: flex; gap: 24px; padding-right: 24px; }
+
+/* ========== GUEST STAR BOX ========== */
+.box {
+  width: 220px;
+  height: 120px;
+  background: black;
+}
+
+/* ========== TICKET SHELL ========== */
+.ticket-shell    { position: relative; }
+.ticket-shape    { position: relative; }
+
+.ticket-outer-shadow {
+  position: absolute;
+  inset: -1.25rem -1rem;
+  background: #050505;
+  border-radius: 2.5rem;
+  transform: rotate(-3deg);
+}
+
+.ticket-main {
+  position: relative;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+}
+.ticket-main::before {
+  content: "";
+  position: absolute;
+  inset: 1.5rem 1.25rem;
+  border: 1px solid #3b3b3b;
+  border-radius: 1.75rem;
+}
+
+.ticket-stub { position: relative; }
+.ticket-dots { padding: 0.75rem 0; }
+
+/* ========== TICKET PAGE MODAL ========== */
+.bg-text-loop {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+.bg-text-loop p {
+  font-size: clamp(80px, 11vw, 150px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.05);
+  line-height: 1;
+}
+
+/* Ticket card */
+.ticket-card {
+  position: relative;
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ticket-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 32px 60px rgba(139, 92, 246, 0.25);
+}
+.ticket-card .notch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  margin: 0 -1px;
+}
+.ticket-card .notch-row .line {
+  flex: 1;
+  border-top: 1px dashed #3a3a3a;
+}
+.ticket-card .notch-row .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a0a2e;
+  border: 1px solid #3a3a3a;
+  flex-shrink: 0;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+/* Step dot */
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  transition: background 0.3s;
+}
+.step-dot.active { background: #a855f7; }
+
+/* Form input */
+.form-input {
+  width: 100%;
+  background: #1f1f1f;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus      { border-color: #a855f7; }
+.form-input::placeholder { color: #6b6b6b; }
+
+/* Badge popular */
+.badge-popular {
+  position: absolute;
+  top: -1px;
+  right: 24px;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 14px;
+  border-radius: 0 0 12px 12px;
+  text-transform: uppercase;
+}
+
+.card-popular {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 1px #7c3aed40;
+}
+
+/* Payment method button */
+.pay-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+}
+.pay-btn:hover,
+.pay-btn.selected {
+  border-color: #a855f7;
+  background: #2a1a3e;
+}
+
+/* Success pop animation */
+@keyframes pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.pop-in { animation: pop 0.4s ease forwards; }
